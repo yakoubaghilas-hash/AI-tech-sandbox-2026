@@ -199,6 +199,9 @@ faire a dans une fenetre cmd
 
 add gitignore 
 
+git config --global user.name "yakoubaghilas-hash"
+git config --global user.email "yakoubaghilas@gmail.com"
+
 git status 
 
 git add .
