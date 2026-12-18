@@ -1,0 +1,79 @@
+Exercice 3 — Agent Handoff avec Microsoft Agent Framework
+Niveau intermédiaire
+ Multi-Agent
+
+1. Le scénario : IT Support multi-agents
+Nous allons construire un système de support informatique avec trois agents :
+- Triage Agent : reçoit la demande et identifie le besoin.
+- Network Agent : traite les problèmes réseau.
+- Hardware Agent : traite les problèmes matériels.
+
+
+3. Comprendre le fonctionnement
+Pour cet exercice, nous allons utiliser ton projet Foundry et son modèle gpt-5.4-mini, mais créer les trois agents dans le code Python avec FoundryChatClient.as_agent().
+
+Attention à une différence importante : on ne va pas réutiliser directement ton objet FoundryAgent de l'exercice précédent. HandoffBuilder travaille avec des objets Agent compatibles avec l'exécution locale des outils. 
+Microsoft Learn+1
+
+
+Le modèle reste hébergé dans Foundry ; c'est l'orchestration multi-agents qui sera pilotée par ton application Python.
+
+
+---
+deactivate 
+py -3.12 -m venv .venv 
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+python -m pip install agent-framework-orchestrations
+
+
+---
+remplir  .env 
+---
+
+5. Créer les trois agents
+Remplace le contenu de main.py par ce code :
+
+---
+
+lancer le main 
+
+az login 
+python main.py
+
+
+----
+
+expected result  
+
+ python main.py
+=== CONTOSO IT HANDOFF ===
+[1] Connexion à Foundry...
+[2] Les trois agents sont créés.
+[3] Workflow Handoff construit.
+
+Utilisateur : Je n'arrive plus à me connecter au Wi-Fi.
+
+
+[HANDOFF] triage_agent -> network_agent
+
+
+----
+pourquoi Ils ne sont pas dans foundry  ???? 
+
+
+C'est normal dans ton exercice actuel. Les trois agents que tu as créés ne sont pas enregistrés comme agents persistants dans Azure AI Foundry.
+
+Dans ton code, tu utilises FoundryChatClient, puis tu construis les agents localement avec Agent(...).
+
+Cela signifie que :
+- triage_agent existe dans ton programme Python.
+- network_agent existe dans ton programme Python.
+- hardware_agent existe dans ton programme Python.
+- Le workflow Handoff les orchestre pendant l'exécution.
+- Mais ils ne sont pas automatiquement publiés dans le portail Foundry.
+Il faut distinguer deux notions :
+Type	Où se trouve l'agent ?
+Agent local	Dans ton programme Python, pendant son exécution
+Agent Foundry persistant	Enregistré dans ton projet Foundry et visible dans le portail
