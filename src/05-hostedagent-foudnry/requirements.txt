@@ -1,0 +1,5 @@
+--pre
+agent-framework-foundry-hosting==1.0.0b260730
+agent-framework-foundry
+azure-identity
+python-dotenv
