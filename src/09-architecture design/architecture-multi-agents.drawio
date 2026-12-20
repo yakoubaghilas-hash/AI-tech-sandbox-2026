@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arch1" name="Architecture multi-agents">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;b style=&quot;font-size:18px&quot;&gt;Architecture cible multi-agents : Handoff orchestration, A2A, MCP via APIM&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="1000" height="40" as="geometry"/></mxCell>
+
+        <!-- Edge -->
+        <mxCell id="users" value="Utilisateurs&lt;br&gt;Web / Mobile / Teams" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="20" y="150" width="120" height="70" as="geometry"/></mxCell>
+        <mxCell id="fd" value="Front Door + WAF&lt;br&gt;API Gateway client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="160" y="150" width="120" height="70" as="geometry"/></mxCell>
+        <mxCell id="entra" value="Entra ID&lt;br&gt;(authN / OBO token)&lt;br&gt;&lt;i&gt;ajouté&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1"><mxGeometry x="160" y="250" width="120" height="70" as="geometry"/></mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Légende&lt;/b&gt;&lt;br&gt;Bleu : ton design initial&lt;br&gt;Orange pointillé : éléments ajoutés&lt;br&gt;Trait épais violet : A2A (hors process)&lt;br&gt;Trait vert : appels MCP via APIM&lt;br&gt;Trait rouge : persistance" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#ffffff;strokeColor=#999999;" vertex="1" parent="1"><mxGeometry x="20" y="350" width="260" height="120" as="geometry"/></mxCell>
+
+        <!-- Orchestrator process -->
+        <mxCell id="orch" value="&lt;b&gt;Process 1 : Orchestrator (Container Apps / AKS)&lt;/b&gt;&lt;br&gt;Pattern Handoff" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="320" y="90" width="620" height="430" as="geometry"/></mxCell>
+        <mxCell id="triage" value="Triage / Router Agent&lt;br&gt;(agent initial)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="orch"><mxGeometry x="20" y="70" width="170" height="70" as="geometry"/></mxCell>
+        <mxCell id="ag1" value="Agent 1 : as Tool&lt;br&gt;(même process, appel direct)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="orch"><mxGeometry x="400" y="60" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="ag2" value="Agent 2 : as Tool&lt;br&gt;(même process, appel direct)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="orch"><mxGeometry x="400" y="140" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="rt" value="Runtime d'orchestration : handoff, contexte partagé, hydratation / flush de l'état, règles de transfert (qui peut passer la main à qui)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="orch"><mxGeometry x="20" y="230" width="580" height="60" as="geometry"/></mxCell>
+        <mxCell id="mw" value="Middlewares transverses : guardrails (Content Safety, Prompt Shields), memory provider, télémétrie OTel, retries / timeouts, circuit breaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="orch"><mxGeometry x="20" y="310" width="580" height="60" as="geometry"/></mxCell>
+        <mxCell id="hitl" value="Human-in-the-loop (validation actions sensibles)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="orch"><mxGeometry x="20" y="385" width="580" height="35" as="geometry"/></mxCell>
+
+        <!-- Remote agents -->
+        <mxCell id="rem" value="&lt;b&gt;Process 2..N : Agents distants (A2A)&lt;/b&gt;&lt;br&gt;1 conteneur par agent" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="1000" y="90" width="300" height="430" as="geometry"/></mxCell>
+        <mxCell id="agA" value="Agent A (serveur A2A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" vertex="1" parent="rem"><mxGeometry x="30" y="70" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="agB" value="Agent B (serveur A2A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;" vertex="1" parent="rem"><mxGeometry x="30" y="150" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="card" value="Agent Cards (/.well-known/agent.json)&lt;br&gt;+ registre / découverte des agents" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="rem"><mxGeometry x="30" y="230" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="scale" value="Scalabilité indépendante (KEDA), déploiement et versioning par agent, équipes autonomes, meilleur pour la perf" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="rem"><mxGeometry x="30" y="310" width="240" height="70" as="geometry"/></mxCell>
+
+        <!-- Persistence -->
+        <mxCell id="pers" value="&lt;b&gt;Persistance des données agents&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="1380" y="90" width="300" height="430" as="geometry"/></mxCell>
+        <mxCell id="redis" value="&lt;b&gt;Azure Managed Redis&lt;/b&gt;&lt;br&gt;sharedTeamState&lt;br&gt;données partagées entre agents, faible latence, TTL, locks, pub/sub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="pers"><mxGeometry x="20" y="60" width="260" height="100" as="geometry"/></mxCell>
+        <mxCell id="cosmos" value="&lt;b&gt;Azure Cosmos DB&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffffff;strokeColor=#b85450;" vertex="1" parent="pers"><mxGeometry x="20" y="185" width="260" height="230" as="geometry"/></mxCell>
+        <mxCell id="sess" value="sessionState&lt;br&gt;historique des conversations, checkpoints, reprise de session" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="cosmos"><mxGeometry x="15" y="45" width="230" height="75" as="geometry"/></mxCell>
+        <mxCell id="ltm" value="longTermSemanticMemory&lt;br&gt;préférences et faits sur le client, index vectoriel, rappel après des semaines" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="cosmos"><mxGeometry x="15" y="135" width="230" height="80" as="geometry"/></mxCell>
+
+        <!-- APIM -->
+        <mxCell id="apim" value="&lt;b&gt;Azure API Management : AI / MCP Gateway&lt;/b&gt;&lt;br&gt;point d'entrée unique des agents vers les MCP servers : authN (managed identity / OBO), rate limiting, quotas, logs, audit, transformation, versioning, catalogue d'outils" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="320" y="590" width="980" height="80" as="geometry"/></mxCell>
+
+        <mxCell id="mcp1" value="MCP Server&lt;br&gt;CRM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="320" y="740" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="mcp2" value="MCP Server&lt;br&gt;Commandes / ERP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="500" y="740" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="mcp3" value="MCP Server&lt;br&gt;Base de connaissances (AI Search)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="680" y="740" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="mcp4" value="MCP Server&lt;br&gt;Ticketing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="860" y="740" width="160" height="70" as="geometry"/></mxCell>
+        <mxCell id="llm" value="Azure AI Foundry / Azure OpenAI&lt;br&gt;(appels LLM via la gateway : token limits, load balancing, fallback)&lt;br&gt;&lt;i&gt;ajouté&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;" vertex="1" parent="1"><mxGeometry x="1080" y="730" width="220" height="90" as="geometry"/></mxCell>
+
+        <!-- Bottom cross-cutting -->
+        <mxCell id="cc" value="&lt;b&gt;Éléments transverses ajoutés&lt;/b&gt;" style="text;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="20" y="850" width="400" height="24" as="geometry"/></mxCell>
+        <mxCell id="c1" value="Observabilité&lt;br&gt;OpenTelemetry, App Insights, trace de bout en bout (traceparent via A2A et MCP)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c2" value="Sécurité&lt;br&gt;Managed Identity, Key Vault, Private Endpoints / VNet, moindre privilège par agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="235" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c3" value="Messagerie asynchrone&lt;br&gt;Service Bus / Event Grid pour tâches longues, reprise sur erreur, dead-letter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="450" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c4" value="Résilience&lt;br&gt;timeouts, retries, idempotence, circuit breaker, limite de profondeur de handoff (anti-boucle)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="665" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c5" value="Évaluation et CI/CD&lt;br&gt;jeux de tests d'agents, evals, red teaming, déploiement blue/green des prompts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="880" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c6" value="Conformité / RGPD&lt;br&gt;résidence des données (Frankfurt), PII masquée, droit à l'oubli sur la mémoire long terme" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1095" y="880" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="c7" value="FinOps&lt;br&gt;suivi des tokens par agent / tenant, budgets, cache sémantique" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;dashed=1;fontSize=11;" vertex="1" parent="1"><mxGeometry x="1310" y="880" width="200" height="90" as="geometry"/></mxCell>
+
+        <!-- Notes in/out of process -->
+        <mxCell id="note" value="&lt;b&gt;Analogie&lt;/b&gt;&lt;br&gt;A2A = objets distants (remoting)&lt;br&gt;as Tool = appel de méthode local" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="320" y="530" width="240" height="50" as="geometry"/></mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="users" target="fd"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="HTTPS / SSE" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="fd" target="orch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="entra" target="fd"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="h1" value="handoff" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="triage" target="ag1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="h2" value="handoff" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeWidth=2;" edge="1" parent="1" source="triage" target="ag2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2a" value="A2A (JSON-RPC / HTTP, SSE, tasks)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeWidth=4;strokeColor=#9673a6;fontColor=#9673a6;fontStyle=1;" edge="1" parent="1" source="orch" target="rem"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="p1" value="sharedTeamState" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="rem" target="redis"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1340" y="200"/></Array></mxGeometry></mxCell>
+        <mxCell id="p2" value="sessionState + mémoire LT" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="orch" target="cosmos"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="630" y="70"/><mxPoint x="1530" y="70"/></Array></mxGeometry></mxCell>
+
+        <mxCell id="m1" value="MCP (via APIM)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;fontColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="orch" target="apim"><mxGeometry relative="1" as="geometry"><mxPoint x="500" y="520" as="sourcePoint"/><mxPoint x="500" y="590" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m2" value="MCP (via APIM)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;fontColor=#82b366;strokeWidth=2;" edge="1" parent="1" source="rem" target="apim"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1150" y="555"/><mxPoint x="1150" y="555"/></Array></mxGeometry></mxCell>
+        <mxCell id="m3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="apim" target="mcp1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="m4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="apim" target="mcp2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="m5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="apim" target="mcp3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="m6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#82b366;" edge="1" parent="1" source="apim" target="mcp4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="m7" value="LLM" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#d79b00;dashed=1;" edge="1" parent="1" source="apim" target="llm"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
